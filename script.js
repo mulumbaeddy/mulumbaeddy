@@ -47,3 +47,21 @@ document.getElementById("contactForm").addEventListener("submit", event => {
   document.getElementById("formNotice").textContent = "Your email app should open with the enquiry prepared.";
   window.location.href = mailto;
 });
+
+// Project category filters
+const projectFilters = document.querySelectorAll('.filter-button');
+const projectCards = document.querySelectorAll('.project-card[data-category]');
+projectFilters.forEach(button => {
+  button.addEventListener('click', () => {
+    const selected = button.dataset.filter;
+    projectFilters.forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    projectCards.forEach(card => {
+      const categories = card.dataset.category.split(' ');
+      card.hidden = selected !== 'all' && !categories.includes(selected);
+    });
+  });
+});
